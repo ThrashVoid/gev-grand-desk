@@ -98,3 +98,12 @@
 @media (max-width: 639px) { .hero-win .d-main { padding-bottom: calc(var(--s-6) + 12px); gap: 10px; } .hero-flats { gap: 4px; grid-auto-rows: minmax(22px, 1fr); } }
 /* a phone: the window alone (the float card would cover it), right under the buttons */
 @media (max-width: 639px) { .hero__media--app .ly-float { display: none; } .hero-win { top: var(--s-4); } .hero__proof { display: none; } }
+/* 1024-1279: the window is narrow beside the words, so it drops its sidebar and sets smaller figures */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero-win .d-win__body { grid-template-columns: 1fr; }
+  .hero-win .d-side { display: none; }
+  .hero-win .d-main { padding-left: 16px; }
+  .hero-stats b { font-size: 17px; }
+  .hero-stats > div { padding: 8px 10px; }
+  .d-flat { font-size: 11.5px; }
+}
