@@ -47,7 +47,7 @@
 <link rel="stylesheet" href="assets/ui/stat/fragment.css">
 <link rel="stylesheet" href="assets/ui/toggles/fragment.css">
 <link rel="stylesheet" href="assets/diagrams/diagram.css">
-<link rel="stylesheet" href="site/hero-ui.css">
+<link rel="stylesheet" href="site/hero-ui.css?v=5">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
@@ -56,30 +56,12 @@
 <link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 <link rel="modulepreload" href="assets/moments/liquid-hover/moment.js">
 <style>
-  /* the hero's art: the app window on a ground lit in the logo's gold */
-  .hero__art { background:
-      radial-gradient(70% 60% at 18% 12%, rgb(212 180 122 / .38), transparent 70%),
-      radial-gradient(60% 50% at 90% 100%, rgb(212 180 122 / .22), transparent 70%),
-      #2a2620; }
-  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
-  .d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
-  .d-note__line:first-of-type { border-top: 0; }
-  .d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e7f4ec; color: #17673f; font-style: normal; font-size: 13px; font-weight: 700; }
-  .d-note__line i.warn { background: #fdf0dc; color: #8a5300; }
-  .d-note__line b { font-weight: 500; color: #16181a; }
   .hero__proof { font-size: var(--t-small); color: var(--muted); }
-  .ly-piece--main .d-row { grid-template-columns: 36px minmax(0, 1fr) 64px 96px; }
-  .ly-piece--main .d-main { padding-right: var(--ly-cut-room); }
-  .d-row .d-thumb { display: grid; place-items: center; }
-  @media (max-width: 639px) { .ly-piece--main .d-row { grid-template-columns: 36px minmax(0, 1fr) 96px; } }
-  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
   /* close-word: a little more line height so the italic tops are not clipped */
   .closing .close__word { line-height: 1; padding-top: .06em; }
   /* the 3D building is focusable by the kit (it turns with the arrow keys): show the ring */
   #building .print3d__hit { position: absolute; inset: 0; }
   #building .print3d__hit:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; border-radius: var(--r-lg); }
-  /* on a phone the hero window keeps its first row whole */
-  @media (max-width: 639px) { .ly-piece--main .d-row:nth-of-type(n+2) { display: none; } }
   .faq__apps { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-3); }
   /* the logo: the association's own emblem beside the name */
   .nav__logo img, .closing .nav__logo img { width: 32px; height: 32px; border-radius: 7px; flex: none; }
@@ -117,17 +99,6 @@
   /* ---- the redesign layer: serif display with gold italics, a breathing gold ground, ivory bands ---- */
   h1 em, h2 em, .close__word em { font-style: italic; color: var(--accent); }
   h1, h2 { text-wrap: balance; }
-  .hero { position: relative; isolation: isolate; overflow: clip; }
-  .hero::before { content: ""; position: absolute; z-index: -1; inset: -20% -10% auto -10%; height: 120%;
-    background: radial-gradient(40% 45% at 22% 30%, rgb(217 183 122 / .16), transparent 70%),
-                radial-gradient(35% 40% at 80% 70%, rgb(217 183 122 / .10), transparent 70%);
-    animation: gg-breathe 14s ease-in-out infinite alternate; pointer-events: none; }
-  @keyframes gg-breathe { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(3%, 2%, 0) scale(1.08); } }
-  .hero__art { overflow: hidden; }
-  .hero__art::before { content: ""; position: absolute; inset: -12% -18% auto auto; width: 70%; aspect-ratio: 1;
-    background: url(assets/brand/emblem.webp) center / contain no-repeat; opacity: .14; filter: saturate(1.3);
-    animation: gg-turn 60s linear infinite; pointer-events: none; }
-  @keyframes gg-turn { to { transform: rotate(360deg); } }
   .hero__kicker { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
   .hero__kicker .dot { background: var(--accent); box-shadow: 0 0 0 0 rgb(217 183 122 / .6); animation: gg-ping 2.4s ease-out infinite; }
   @keyframes gg-ping { 0% { box-shadow: 0 0 0 0 rgb(217 183 122 / .55); } 80%, 100% { box-shadow: 0 0 0 10px rgb(217 183 122 / 0); } }
@@ -152,7 +123,7 @@
   .faq__item::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 600ms cubic-bezier(.16,1,.3,1); }
   .faq__item:hover::after { transform: scaleX(1); }
   .faq__item h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 1.9vw, 27px); letter-spacing: -0.01em; }
-  @media (prefers-reduced-motion: reduce) { .hero::before, .hero__art::before, .hero__kicker .dot { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .hero__kicker .dot { animation: none; } }
 </style>
 </head>
 <body>
@@ -161,6 +132,7 @@
      mark: the client's own logo (the GEV GRAND emblem) in place of the dealt wordmark; palette: the logo's own charcoal and gold
      (start.mjs brand) in place of the dealt mint-pink-accounts, type plex (onest failed hero-lines at 48 characters).
      3D: the building as a product render (the brief asks for 3D), live in #building, its still under it.
+     hero re-dealt 2026-12-06: split (deal.mjs), one app window on a lit gold ground, one float card; collage retired.
      redesign 2026-12-06: type instrument-serif (Instrument Serif display with gold italics, Instrument Sans text), ivory
      ground-inverse bands on #building and #offline, moments re-dealt: pinned-chapters on #month, liquid-hover on #river. -->
 
@@ -208,42 +180,73 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>Version 1.0.0 · Windows 10 and 11</p>
         <h1 id="hero-h">Association software <em>for GEV GRAND</em></h1>
-        <p class="hero__lead">Bill all 33 flats, send UPI payment requests on WhatsApp and keep the association’s cash book on one Windows PC. A 2.2 MB installer that runs without internet.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="downloads/GEV-GRAND-Desk-1.0.0-setup.exe" download>Download for Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#app">See the app</a></div>
-        <p class="hero__proof">For the committee of GEV GRAND, A.V. Appa Rao Road, Rajamahendravaram.</p>
+        <p class="hero__lead">Bill all 33 flats, send UPI requests on WhatsApp and keep the cash book on one Windows PC, with no internet.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="downloads/GEV-GRAND-Desk-1.0.0-setup.exe" download>Download for Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#app">See the dues screen</a></div>
+        <p class="hero__proof">A 2.2 MB installer for the committee on A.V. Appa Rao Road, Rajamahendravaram.</p>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="GEV GRAND Desk’s dues list with flat 402 overdue, and a UPI request to its owner marked paid">
-        <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
-          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>GEV GRAND Desk · Dues and defaulters</span></div>
+      <div class="hero__media hero__media--app span-6 start-7" role="img" aria-label="GEV GRAND Desk’s overview for December 2026: 29 of 33 flats paid, flats 402 and 302 overdue, 205 and 506 due on the 10th">
+        <div class="d-win d-win--dark hero-win" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>GEV GRAND Desk · Overview</span></div>
           <div class="d-win__body">
             <div class="d-side">
-              <span><i></i>Overview</span><span><i></i>Flats</span><span><i></i>Billing</span><span class="is-on"><i></i>Dues</span><span><i></i>Accounts</span>
+              <span class="is-on"><i></i>Overview</span><span><i></i>Flats</span><span><i></i>Billing</span><span><i></i>Dues</span><span><i></i>Accounts</span>
               <span class="d-side__label">Upkeep</span><span><i></i>Repairs</span><span><i></i>Staff</span>
             </div>
             <div class="d-main">
-              <div class="d-main__head"><h4>Dues</h4><span class="d-btn">Send UPI requests</span></div>
-              <div class="d-tabs"><span class="is-on">All 33</span><span>Overdue 4</span><span>Advance 2</span></div>
-              <div class="d-rows">
-                <div class="d-row"><span class="d-thumb" style="background:#efe4cc"></span><div><b>Flat 402</b><small>3 BHK · Nov, Dec and a booking</small></div><span class="num">₹6,500</span><span class="d-chip d-chip--out">Overdue</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#e3e6e9"></span><div><b>Flat 302</b><small>3 BHK · Oct to Dec</small></div><span class="num">₹8,100</span><span class="d-chip d-chip--out">Overdue</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#efe4cc"></span><div><b>Flat 205</b><small>2 BHK · December</small></div><span class="num">₹2,200</span><span class="d-chip d-chip--low">Due 10 Dec</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#e3e6e9"></span><div><b>Flat 104</b><small>4 BHK · paid by UPI</small></div><span class="num">₹0</span><span class="d-chip">Clear</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#efe4cc"></span><div><b>Flat 506</b><small>3 BHK · December</small></div><span class="num">₹2,700</span><span class="d-chip d-chip--low">Due 10 Dec</span></div>
-                <div class="d-row"><span class="d-thumb" style="background:#e3e6e9"></span><div><b>Flat 307</b><small>2 BHK · advance held</small></div><span class="num">₹0</span><span class="d-chip">Clear</span></div>
+              <div class="d-main__head"><h4>December 2026</h4><span class="d-btn">Send UPI requests</span></div>
+              <div class="hero-stats">
+                <div><small>Collected</small><b>₹72,600</b><em>29 of 33 flats</em></div>
+                <div><small>Overdue</small><b class="is-out">2 flats</b><em>402, 302</em></div>
+                <div><small>Due 10 Dec</small><b class="is-low">2 flats</b><em>205, 506</em></div>
+              </div>
+              <div class="hero-flats">
+                  <span class="d-flat d-flat--paid" style="--i:1">501</span>
+                  <span class="d-flat d-flat--paid" style="--i:2">502</span>
+                  <span class="d-flat d-flat--paid" style="--i:3">503</span>
+                  <span class="d-flat d-flat--paid" style="--i:4">504</span>
+                  <span class="d-flat d-flat--paid" style="--i:5">505</span>
+                  <span class="d-flat d-flat--low" style="--i:6">506</span>
+                  <span class="d-flat d-flat--paid" style="--i:7">507</span>
+                  <span class="d-flat d-flat--paid" style="--i:8">401</span>
+                  <span class="d-flat d-flat--out" style="--i:9">402</span>
+                  <span class="d-flat d-flat--paid" style="--i:10">403</span>
+                  <span class="d-flat d-flat--paid" style="--i:11">404</span>
+                  <span class="d-flat d-flat--paid" style="--i:12">405</span>
+                  <span class="d-flat d-flat--paid" style="--i:13">406</span>
+                  <span class="d-flat d-flat--paid" style="--i:14">407</span>
+                  <span class="d-flat d-flat--paid" style="--i:15">301</span>
+                  <span class="d-flat d-flat--out" style="--i:16">302</span>
+                  <span class="d-flat d-flat--paid" style="--i:17">303</span>
+                  <span class="d-flat d-flat--paid" style="--i:18">304</span>
+                  <span class="d-flat d-flat--paid" style="--i:19">305</span>
+                  <span class="d-flat d-flat--paid" style="--i:20">306</span>
+                  <span class="d-flat d-flat--paid" style="--i:21">307</span>
+                  <span class="d-flat d-flat--shop">Shop</span>
+                  <span class="d-flat d-flat--paid" style="--i:22">202</span>
+                  <span class="d-flat d-flat--paid" style="--i:23">203</span>
+                  <span class="d-flat d-flat--paid" style="--i:24">204</span>
+                  <span class="d-flat d-flat--low" style="--i:25">205</span>
+                  <span class="d-flat d-flat--paid" style="--i:26">206</span>
+                  <span class="d-flat d-flat--paid" style="--i:27">207</span>
+                  <span class="d-flat d-flat--shop">Shop</span>
+                  <span class="d-flat d-flat--paid" style="--i:28">102</span>
+                  <span class="d-flat d-flat--paid" style="--i:29">103</span>
+                  <span class="d-flat d-flat--paid" style="--i:30">104</span>
+                  <span class="d-flat d-flat--paid" style="--i:31">105</span>
+                  <span class="d-flat d-flat--paid" style="--i:32">106</span>
+                  <span class="d-flat d-flat--paid" style="--i:33">107</span>
               </div>
             </div>
           </div>
         </div>
-        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
-          <div class="d-card__row"><h5>UPI request · Flat 402</h5><span class="d-chip" data-step data-step-at="4">Paid</span></div>
-          <div class="d-note__line" data-step><i class="warn">!</i><span><b>₹6,500</b> due, oldest bill overdue</span></div>
-          <div class="d-note__line" data-step><i>✓</i><span>Sent to the owner on <b>WhatsApp</b></span></div>
-          <div class="d-note__line" data-step><i>✓</i><span>Receipt <b>GG/2026-27/0007</b> issued</span></div>
+        <div class="ly-float ly-float--tr">
+          <div class="ly-float__row"><span class="ly-live">Paid by UPI</span><span>10:31</span></div>
+          <div class="ly-float__title">Flat 402 · ₹6,500, receipt 0007</div>
         </div>
       </div>
     </div></div>
@@ -347,7 +350,7 @@
   </section>
 
   <!-- pinned-chapters (references/moments.md): two screens; three steps, each a drawn window on the lit ground -->
-  <section class="section" id="month" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="month-h">
+  <section class="section" id="month" style="--h: 2; --hm: 2" data-moment="pinned-chapters" aria-labelledby="month-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
         <h2 id="month-h">Bills, receipts and the cash book, <em>month by month</em></h2>

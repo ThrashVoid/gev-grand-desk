@@ -51,3 +51,50 @@
 .d-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #9aa0a6; }
 .d-tool::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
 .d-input { margin: auto 18px 18px; height: 44px; border-radius: 12px; border: 1px solid rgb(255 255 255 / .1); display: flex; align-items: center; padding: 0 14px; color: #7d8389; font-size: 13.5px; }
+
+/* split hero (2026-12-06): one app window on the logo's lit gold ground, bleeding off the frame's right and
+   bottom edges; the 33 flats by floor take their payment colour once on load */
+.hero__media--app { position: relative; overflow: hidden; border-radius: var(--r-lg);
+  background: radial-gradient(80% 70% at 15% 10%, rgb(217 183 122 / .42), transparent 70%),
+              radial-gradient(70% 60% at 100% 100%, rgb(217 183 122 / .2), transparent 70%), #2b2620; }
+.hero-win { position: absolute; left: var(--s-7); top: 96px; right: calc(-1 * var(--s-7)); bottom: calc(-1 * var(--s-7)); border-radius: 12px; }
+.hero-win .d-win__body { height: calc(100% - 40px); min-height: 0; grid-template-columns: 150px 1fr; }
+.hero-win .d-main { gap: 16px; padding-right: calc(var(--s-7) + 18px); }
+.hero-win .d-btn { background: #d9b77a; color: #14110c; }
+.hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.hero-stats > div { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: rgb(255 255 255 / .04); border: 1px solid rgb(255 255 255 / .07); min-width: 0; }
+.hero-stats small { font-size: 12px; color: #9aa0a6; }
+.hero-stats b { font: 600 20px/1.15 var(--font-text); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: #f1ece2; }
+.hero-stats b.is-out { color: #f08b7c; } .hero-stats b.is-low { color: #e9b765; }
+.hero-stats em { font-style: normal; font-size: 12px; color: #8b9096; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-flats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.d-flat { display: grid; place-items: center; height: 40px; border-radius: 8px; font: 500 12.5px/1 var(--font-text); font-variant-numeric: tabular-nums;
+  background: rgb(255 255 255 / .05); color: #c9ccd0; border: 1px solid rgb(255 255 255 / .06); }
+.d-flat--paid { background: rgb(64 170 112 / .16); color: #8fd3ad; border-color: rgb(64 170 112 / .28); }
+.d-flat--out  { background: rgb(232 102 86 / .2);  color: #f4a397; border-color: rgb(232 102 86 / .45); }
+.d-flat--low  { background: rgb(233 183 101 / .16); color: #f0c98a; border-color: rgb(233 183 101 / .4); }
+.d-flat--shop { background: #1d1f22; color: #b3b8bd; font-size: 11px; border-style: dashed; }
+@media (prefers-reduced-motion: no-preference) {
+  .d-flat:not(.d-flat--shop) { animation: d-flat-in 480ms cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(500ms + var(--i) * 28ms); }
+  @keyframes d-flat-in { from { background: rgb(255 255 255 / .05); color: #6c7177; border-color: rgb(255 255 255 / .06); } }
+}
+@media (max-width: 1023px) {
+  .hero-win { left: var(--s-5); top: 88px; right: calc(-1 * var(--s-5)); }
+  .hero-win .d-main { padding-right: calc(var(--s-5) + 14px); }
+}
+@media (max-width: 639px) {
+  .hero-win { left: var(--s-4); top: 76px; right: calc(-1 * var(--s-6)); bottom: calc(-1 * var(--s-6)); }
+  .hero-win .d-win__body { grid-template-columns: 1fr; }
+  .hero-win .d-main__head .d-btn { display: none; }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-stats > div:nth-child(3) { display: none; }
+  .d-flat { height: 32px; font-size: 11.5px; }
+}
+/* the floors fill the window down to the frame's edge */
+.hero-win .d-main { grid-template-rows: auto auto minmax(0, 1fr); align-content: stretch; padding-bottom: calc(var(--s-7) + 18px); }
+.hero-flats { grid-auto-rows: minmax(32px, 1fr); }
+.d-flat { height: auto; }
+@media (max-width: 1023px) { .hero-win .d-main { padding-bottom: calc(var(--s-5) + 14px); } }
+@media (max-width: 639px) { .hero-win .d-main { padding-bottom: calc(var(--s-6) + 12px); gap: 10px; } .hero-flats { gap: 4px; grid-auto-rows: minmax(22px, 1fr); } }
+/* a phone: the window alone (the float card would cover it), right under the buttons */
+@media (max-width: 639px) { .hero__media--app .ly-float { display: none; } .hero-win { top: var(--s-4); } .hero__proof { display: none; } }
