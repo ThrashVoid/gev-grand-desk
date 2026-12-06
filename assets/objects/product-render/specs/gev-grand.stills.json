@@ -1,0 +1,38 @@
+{
+ "id": "gev-grand",
+ "made": "2026-12-05T21:07:05.689Z",
+ "px": 1100,
+ "grounds": [
+  "dark"
+ ],
+ "colors": [
+  "gold"
+ ],
+ "variants": {
+  "three-quarter": {
+   "view": "three-quarter",
+   "scene": null,
+   "off": false,
+   "grounds": [
+    "dark"
+   ],
+   "stills": {
+    "dark": {
+     "gold": {
+      "file": "stills/gev-grand-three-quarter-gold-dark.webp",
+      "half": "stills/gev-grand-three-quarter-gold-dark-half.webp",
+      "w": 1147,
+      "h": 804
+     }
+    }
+   },
+   "box": [
+    0.0052,
+    0.0075,
+    0.9669,
+    0.9925
+   ],
+   "px": 1100
+  }
+ }
+}

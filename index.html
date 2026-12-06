@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GEV GRAND Desk: association software for GEV GRAND’s 33 flats</title>
+<meta name="description" content="A Windows app for the GEV GRAND committee that bills maintenance, sends UPI requests on WhatsApp and keeps the cash book offline.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GEV GRAND Desk: association software for GEV GRAND’s 33 flats">
+<meta property="og:description" content="Maintenance bills, UPI requests on WhatsApp and the cash book, on one Windows PC.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="theme-color" content="#111214">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> : add once the site has its own domain -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #111214; --p-surface: #1a1b1f; --p-ink: #eceae4; --p-muted: #a8a59c;
+  --p-accent: #d4b47a; --p-accent-ink: #111214; --p-action: #d4b47a; --p-action-ink: #111214;
+  --p-inv-bg: #eceae4; --p-inv-surface: #dad9d3; --p-inv-ink: #111214; --p-inv-muted: #5a5a5a;
+  --p-inv-accent: #111214; --p-inv-accent-ink: #eceae4; --p-inv-action: #111214; --p-inv-action-ink: #eceae4;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<link rel="stylesheet" href="site/hero-ui.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+<style>
+  /* the hero's art: the app window on a ground lit in the logo's gold */
+  .hero__art { background:
+      radial-gradient(70% 60% at 18% 12%, rgb(212 180 122 / .38), transparent 70%),
+      radial-gradient(60% 50% at 90% 100%, rgb(212 180 122 / .22), transparent 70%),
+      #2a2620; }
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
+  .d-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .06); }
+  .d-note__line:first-of-type { border-top: 0; }
+  .d-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e7f4ec; color: #17673f; font-style: normal; font-size: 13px; font-weight: 700; }
+  .d-note__line i.warn { background: #fdf0dc; color: #8a5300; }
+  .d-note__line b { font-weight: 500; color: #16181a; }
+  .hero__proof { font-size: var(--t-small); color: var(--muted); }
+  .ly-piece--main .d-row { grid-template-columns: 36px minmax(0, 1fr) 64px 96px; }
+  .ly-piece--main .d-main { padding-right: var(--ly-cut-room); }
+  .d-row .d-thumb { display: grid; place-items: center; }
+  @media (max-width: 639px) { .ly-piece--main .d-row { grid-template-columns: 36px minmax(0, 1fr) 96px; } }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 270px; } }
+  /* close-word in IBM Plex: a little more line height so the cap tops are not clipped */
+  .closing .close__word { line-height: 1; padding-top: .06em; }
+  /* the 3D building is focusable by the kit (it turns with the arrow keys): show the ring */
+  #building .print3d__hit { position: absolute; inset: 0; }
+  #building .print3d__hit:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; border-radius: var(--r-lg); }
+  /* on a phone the hero window keeps its first row whole */
+  @media (max-width: 639px) { .ly-piece--main .d-row:nth-of-type(n+2) { display: none; } }
+  .faq__apps { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-3); }
+  /* the logo: the association's own emblem beside the name */
+  .nav__logo img, .closing .nav__logo img { width: 32px; height: 32px; border-radius: 7px; flex: none; }
+  /* the building: the 3D model of GEV GRAND on the section's ground, as tall as the screen allows */
+  #building .building__frame { margin-top: var(--s-6); min-height: 360px; }
+  #building .building__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin: var(--s-6) 0 0; }
+  #building .building__facts dt { font-size: var(--t-label); color: var(--muted); }
+  #building .building__facts dd { margin: var(--s-1) 0 0; font-size: var(--t-stat); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  @media (max-width: 639px) { #building .building__frame { min-height: 260px; } #building .building__facts { gap: var(--s-4); } }
+  /* app-frame (sections-library.md, app-frame): the dues list beside the open WhatsApp thread */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  /* feature tiles: one panel height for the group */
+  #features .panel { --p-h: 300px; }
+  @media (max-width: 639px) { #features .panel { --p-h: 150px; } }
+  #offline .panel { --p-h: 560px; }
+  /* close-word: the name hand-set for the phone (IBM Plex runs wider than the kit's default face) */
+  @media (max-width: 639px) { .closing .close__word { font-size: 15.5vw; } }
+  @media (max-width: 1023px) { #offline .panel { --p-h: 340px; } }
+  @media (max-width: 639px) { #offline .panel { --p-h: 300px; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #features .panel { --p-h: 250px; } }
+</style>
+</head>
+<body>
+<!-- type: software (site-kind software)
+     deal: hero collage, nav nav-mega, close close-word, footer footer-columns, rhythm surface-pairs, buttons solid,
+     mark: the client's own logo (the GEV GRAND emblem) in place of the dealt wordmark; palette: the logo's own charcoal and gold
+     (start.mjs brand) in place of the dealt mint-pink-accounts, type plex (onest failed hero-lines at 48 characters).
+     3D: the building as a product render (the brief asks for 3D), live in #building, its still under it.
+     moments: line-carries-colour on #offline (the one ground-surface band). -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="assets/brand/emblem.webp" alt="" width="32" height="32">GEV GRAND Desk</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#building">Building</a></div>
+      <div class="nav__item"><a class="nav__link" href="#app">Dues</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#features">Features <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Money</p>
+              <a href="#features">Monthly bills<span>Fixed, per sq.ft or by BHK</span></a>
+              <a href="#features">Receipts<span>Numbered, amount in words</span></a>
+              <a href="#app">UPI requests<span>Sent on WhatsApp</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Records</p>
+              <a href="#features">Cash book<span>Income, expenses, budget</span></a>
+              <a href="#offline">Backups<span>A copy every day</span></a>
+              <a href="#faq">Everything else<span>Repairs, staff, AMCs, polls</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#building">
+              <div class="panel"><img class="frame__img" src="assets/objects/product-render/specs/stills/gev-grand-three-quarter-gold-dark-half.webp" alt="The GEV GRAND building from the front corner" width="574" height="403" loading="lazy" style="object-fit: contain"></div>
+              <span class="t-card">Built around GEV GRAND</span>
+              <span class="t-small muted">All 33 flats, ready on install</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#offline">Price</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="downloads/GEV-GRAND-Desk-1.0.0-setup.exe" download>Download for Windows</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Association software for GEV GRAND</h1>
+        <p class="hero__lead">Bill all 33 flats, send UPI payment requests on WhatsApp and keep the association’s cash book on one Windows PC. A 2.2 MB installer that runs without internet.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="downloads/GEV-GRAND-Desk-1.0.0-setup.exe" download>Download for Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#app">See the app</a></div>
+        <p class="hero__proof">For the committee of GEV GRAND, A.V. Appa Rao Road, Rajamahendravaram.</p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="GEV GRAND Desk’s dues list with flat 402 overdue, and a UPI request to its owner marked paid">
+        <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>GEV GRAND Desk · Dues and defaulters</span></div>
+          <div class="d-win__body">
+            <div class="d-side">
+              <span><i></i>Overview</span><span><i></i>Flats</span><span><i></i>Billing</span><span class="is-on"><i></i>Dues</span><span><i></i>Accounts</span>
+              <span class="d-side__label">Upkeep</span><span><i></i>Repairs</span><span><i></i>Staff</span>
+            </div>
+            <div class="d-main">
+              <div class="d-main__head"><h4>Dues</h4><span class="d-btn">Send UPI requests</span></div>
+              <div class="d-tabs"><span class="is-on">All 33</span><span>Overdue 4</span><span>Advance 2</span></div>
+              <div class="d-rows">
+                <div class="d-row"><span class="d-thumb" style="background:#efe4cc"></span><div><b>Flat 402</b><small>3 BHK · Nov, Dec and a booking</small></div><span class="num">₹6,500</span><span class="d-chip d-chip--out">Overdue</span></div>
+                <div class="d-row"><span class="d-thumb" style="background:#e3e6e9"></span><div><b>Flat 302</b><small>3 BHK · Oct to Dec</small></div><span class="num">₹8,100</span><span class="d-chip d-chip--out">Overdue</span></div>
+                <div class="d-row"><span class="d-thumb" style="background:#efe4cc"></span><div><b>Flat 205</b><small>2 BHK · December</small></div><span class="num">₹2,200</span><span class="d-chip d-chip--low">Due 10 Dec</span></div>
+                <div class="d-row"><span class="d-thumb" style="background:#e3e6e9"></span><div><b>Flat 104</b><small>4 BHK · paid by UPI</small></div><span class="num">₹0</span><span class="d-chip">Clear</span></div>
+                <div class="d-row"><span class="d-thumb" style="background:#efe4cc"></span><div><b>Flat 506</b><small>3 BHK · December</small></div><span class="num">₹2,700</span><span class="d-chip d-chip--low">Due 10 Dec</span></div>
+                <div class="d-row"><span class="d-thumb" style="background:#e3e6e9"></span><div><b>Flat 307</b><small>2 BHK · advance held</small></div><span class="num">₹0</span><span class="d-chip">Clear</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ly-piece ly-piece--note d-card" aria-hidden="true" data-ly-steps="700">
+          <div class="d-card__row"><h5>UPI request · Flat 402</h5><span class="d-chip" data-step data-step-at="4">Paid</span></div>
+          <div class="d-note__line" data-step><i class="warn">!</i><span><b>₹6,500</b> due, oldest bill overdue</span></div>
+          <div class="d-note__line" data-step><i>✓</i><span>Sent to the owner on <b>WhatsApp</b></span></div>
+          <div class="d-note__line" data-step><i>✓</i><span>Receipt <b>GG/2026-27/0007</b> issued</span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="building" aria-labelledby="building-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="building-h" class="span-5">All 33 flats, set up on install</h2>
+        <div class="span-6 start-7">
+          <p class="t-lead">Flats 102 to 507 on five floors come pre-loaded. Decathlon’s 101 and 201 stay out of the association’s books.</p>
+          <dl class="building__facts">
+            <div><dt>Flats</dt><dd>33</dd></div>
+            <div><dt>Floors</dt><dd>5</dd></div>
+            <div><dt>Rate models</dt><dd>3</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="frame building__frame fill"
+           data-product="assets/objects/product-render/specs/gev-grand.json"
+           data-product-place="stage" data-product-view="three-quarter" data-product-color="gold" data-product-mode="live"
+           aria-label="The GEV GRAND building: five floors of flats over a lit double-height shop, a stair tower, balconies and a rooftop garden with a gold medallion"></div>
+    </div>
+  </section>
+
+  <section class="section" id="app" aria-labelledby="app-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="app-h" class="span-5">Dues and WhatsApp requests in one window</h2>
+        <p class="span-6 start-7 t-lead muted">Pick a flat with dues and send its owner the exact amount with a UPI link on WhatsApp. When the money reaches the association’s account, enter the UTR and the receipt is issued.</p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="The dues list beside flat 402’s WhatsApp thread: the request, the owner’s UTR and the receipt number" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Due" data-work="Sent" data-done="Paid">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">GEV GRAND Desk <i>/</i> <b>Dues</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Flat</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Due<em>9</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Sent<em>5</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Paid<em>24</em></span>
+                <span class="ui-win__label">Floors</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Floor 4</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Floor 3</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Flat</span><span>Bills</span><span>Status</span><span>Due</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">402</span><span class="ui-win__who">Flat 402</span><span class="ui-win__sub">Nov, Dec, hall booking</span><span class="ui-win__st is-you" data-st>Overdue</span><span class="ui-win__age">₹6,500</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">302</span><span class="ui-win__who">Flat 302</span><span class="ui-win__sub">Oct to Dec</span><span class="ui-win__st is-you" data-st>Overdue</span><span class="ui-win__age">₹8,100</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">202</span><span class="ui-win__who">Flat 202</span><span class="ui-win__sub">Nov, Dec</span><span class="ui-win__st" data-st>Sent</span><span class="ui-win__age">₹4,400</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">502</span><span class="ui-win__who">Flat 502</span><span class="ui-win__sub">Nov, Dec</span><span class="ui-win__st" data-st>Sent</span><span class="ui-win__age">₹4,400</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">205</span><span class="ui-win__who">Flat 205</span><span class="ui-win__sub">December</span><span class="ui-win__st" data-st>Due</span><span class="ui-win__age">₹2,200</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">506</span><span class="ui-win__who">Flat 506</span><span class="ui-win__sub">December</span><span class="ui-win__st" data-st>Due</span><span class="ui-win__age">₹2,700</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">403</span><span class="ui-win__who">Flat 403</span><span class="ui-win__sub">December</span><span class="ui-win__st" data-st>Due</span><span class="ui-win__age">₹2,200</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">104</span><span class="ui-win__who">Flat 104</span><span class="ui-win__sub">December</span><span class="ui-win__st is-done" data-st>Paid</span><span class="ui-win__age">₹0</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">307</span><span class="ui-win__who">Flat 307</span><span class="ui-win__sub">December</span><span class="ui-win__st is-done" data-st>Paid</span><span class="ui-win__age">₹0</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">207</span><span class="ui-win__who">Flat 207</span><span class="ui-win__sub">December</span><span class="ui-win__st is-done" data-st>Paid</span><span class="ui-win__age">₹0</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-chat" data-ui="chat">
+            <div class="ui-head">
+              <span class="ui-avatar" data-tone="1" aria-hidden="true">402</span>
+              <div class="ui-title">Flat 402 · owner</div>
+              <span class="ui-chat__online">WhatsApp</span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-chat__body">
+              <div class="ui-chat__day">Today, 10:12</div>
+              <div class="ui-msg ui-msg--me" data-chat-q>
+                <span class="ui-msg__text">Maintenance due for Flat 402: November ₹2,500 (overdue), December ₹2,500, community hall ₹1,500. Total ₹6,500. Pay by UPI to the association’s UPI ID with the note “Flat 402”, or tap the pay link.</span>
+              </div>
+              <div class="ui-msg ui-msg--bot" data-chat-a>
+                <span class="ui-avatar ui-msg__av" data-tone="1" aria-hidden="true">402</span>
+                <span class="ui-msg__col">
+                  <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-chat__answer">Paid ₹6,500 just now. UTR <b>634218907745</b>.</span>
+                </span>
+              </div>
+              <div class="ui-msg ui-msg--me">
+                <span class="ui-msg__text">Received, thank you. Receipt GG/2026-27/0007 for ₹6,500. Flat 402 has no dues.</span>
+              </div>
+              <div class="ui-chat__day">The treasurer recorded the UTR at 10:31</div>
+            </div>
+            <div class="ui-chat__input">
+              <span class="ui-chat__ph">Message</span>
+              <span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">The treasurer’s month in one app. <span class="muted">Bills, receipts, the cash book and the rules.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-6">
+            <h3>Bills every flat on the 1st</h3>
+            <p>Each month follows the rate in force, plus extras like the sinking fund. Running it twice never doubles a bill.</p>
+            <div class="panel panel--flush">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:calc(100% - 200px);--ay-sm:calc(100% - 180px)" data-ui-loop>
+                <div class="ui ui-panel ui-checks" data-ui="checklist">
+                  <div class="ui-checks__head"><div class="ui-title">December 2026 bills</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 of 5</div></div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Rate by BHK, from October</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Sinking fund ₹200 a flat</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">33 bills, due 10 December</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Late fees for November</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Requests sent on WhatsApp</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row span-6">
+            <h3>Issues numbered receipts</h3>
+            <p>Cash, UPI or cheque, each payment gets a receipt with the amount in words. A bounced cheque cancels cleanly.</p>
+            <div class="panel panel--flush">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:calc(100% - 200px);--ay-sm:calc(100% - 180px)">
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Receipt GG/2026-27/0007<time>now</time></span><span class="ui-note__body">Flat 402 · ₹6,500 by UPI</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Print</span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Receipt GG/2026-27/0006<time>2h</time></span><span class="ui-note__body">Flat 305 · ₹2,700 in cash</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Receipt 0004 cancelled<time>1d</time></span><span class="ui-note__body">Cheque returned, dues restored</span></span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-6">
+          <h3>Keeps the cash book</h3>
+          <p>Receipts and staff salaries post themselves. Expenses go in by head, against the year’s budget.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-rise fit to-edge" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:48px;--ay-sm:24px">
+              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="61" data-to="88" data-suffix="%" data-ui-opts='{"fill":true}'>
+                <div class="ui-stat__head">
+                  <div class="ui-stat__top"><span class="ui-stat__label">December collected</span><span class="ui-stat__range">This month<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span></div>
+                  <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>88%</span><span class="ui-chip ui-chip--plain ui-stat__delta">29 of 33 flats</span><span class="ui-stat__sub">₹72,600 of ₹82,500 billed</span></div>
+                </div>
+                <div class="ui-stat__chart">
+                  <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                    <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                    <g class="ui-stat__bars"><rect rx="3" x="0.00" y="70" width="21.14" height="50"/><rect rx="3" x="29.14" y="62" width="21.14" height="58"/><rect rx="3" x="58.29" y="58" width="21.14" height="62"/><rect rx="3" x="87.43" y="50" width="21.14" height="70"/><rect rx="3" x="116.57" y="46" width="21.14" height="74"/><rect rx="3" x="145.71" y="40" width="21.14" height="80"/><rect rx="3" x="174.86" y="36" width="21.14" height="84"/><rect rx="3" x="204.00" y="32" width="21.14" height="88"/><rect rx="3" x="233.14" y="28" width="21.14" height="92"/><rect rx="3" x="262.29" y="24" width="21.14" height="96"/><rect rx="3" x="291.43" y="20" width="21.14" height="100"/><rect rx="3" x="320.57" y="18" width="21.14" height="102"/><rect rx="3" x="349.71" y="16" width="21.14" height="104"/><rect rx="3" x="378.86" y="14" width="21.14" height="106"/></g>
+                  </svg>
+                  <div class="ui-stat__axis" aria-hidden="true"><span>1 Dec</span><span>7 Dec</span><span>Today</span></div>
+                </div>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row span-6">
+          <h3>Sets the rules once</h3>
+          <p>Late fees, extra charges and the PIN lock are switches in Settings, kept for every later month.</p>
+          <div class="panel panel--flush">
+            <div class="stage stage--fade-b"><div class="at-right to-edge" style="--ax:32px;--ay:48px;--ay-sm:24px">
+              <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                <div class="ui-head">
+                  <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                  <div class="ui-title">Billing rules</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-tg-count>4 of 5 on</div>
+                </div>
+                <ul class="ui-toggles__list">
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Late fee of 2%</span><span class="ui-tg__sub">After 5 days’ grace</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Late fee of 2 percent"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Sinking fund ₹200</span><span class="ui-tg__sub">Added to every bill</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Sinking fund 200 rupees"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Request the tenant</span><span class="ui-tg__sub">Instead of the owner</span></span><button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Request the tenant"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">PIN lock</span><span class="ui-tg__sub">Asked when the app opens</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="PIN lock"><i></i></button></li>
+                  <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Daily backup</span><span class="ui-tg__sub">Last 30 copies kept</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Daily backup"><i></i></button></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="offline" aria-labelledby="offline-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid fill">
+        <div class="span-5">
+          <h2 id="offline-h">Windows requirements, backups and price</h2>
+          <p class="t-lead">Every bill and receipt lives in one file, copied each day the app opens. Price on request.</p>
+          <ul class="rows rows--spec" style="margin-top: var(--s-6)">
+            <li><span class="rows__name">Windows</span><span class="rows__value">10 or 11, 64-bit</span></li>
+            <li><span class="rows__name">Installer</span><span class="rows__value">2.2 MB, version 1.0.0</span></li>
+            <li><span class="rows__name">Internet</span><span class="rows__value">Not needed; WhatsApp for messages</span></li>
+            <li><span class="rows__name">Backups</span><span class="rows__value">Last 30 days kept, plus your own copies</span></li>
+            <li><span class="rows__name">License</span><span class="rows__value">MIT</span></li>
+          </ul>
+          <div class="btn-row" style="margin-top: var(--s-6)"><a class="btn btn--secondary" href="mailto:hello@gevgrand.example?subject=GEV%20GRAND%20Desk%20licence">Request a licence</a></div>
+        </div>
+        <div class="panel span-6 start-7">
+          <div class="dg" data-diagram><script type="application/json">{"layout": "hub", "alt": "GEV GRAND Desk's one database file, copied to daily backups, a pen drive and Google Drive, with an audit log and a restore step.", "center": {"label": "gev-grand.db", "icon": "ui:database"}, "spokes": [{"label": "Daily copies", "icon": "ui:history"}, {"label": "Pen drive", "icon": "ui:usb"}, {"label": "Google Drive", "icon": "google-drive"}, {"label": "Audit log", "icon": "ui:scroll-text"}, {"label": "Restore", "icon": "ui:rotate-ccw"}]}</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5">
+          <h2 id="faq-h">Questions</h2>
+          <p class="t-lead muted">What the committee asks before installing.</p>
+          <p class="t-label muted" style="margin-top: var(--s-7)">Works with</p>
+          <div class="faq__apps">
+            <span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/windows.svg" alt="Windows" width="40" height="40" loading="lazy"></span>
+            <span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/whatsapp.svg" alt="WhatsApp" width="40" height="40" loading="lazy"></span>
+            <span class="ic-tile ic-tile--40 ic-tile--wide"><img class="ic ic-40 ic-wide" src="assets/icons/google-pay.svg" alt="Google Pay" width="40" height="16" loading="lazy"></span>
+            <span class="ic-tile ic-tile--40"><img class="ic ic-40" src="assets/icons/google-drive.svg" alt="Google Drive" width="40" height="37" loading="lazy"></span>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Can residents pay by UPI from WhatsApp?</h3><p>Yes. Each request carries a UPI link and QR code for the association’s own UPI ID, so money goes straight to its bank account.</p></div>
+          <div class="faq__item"><h3>Windows warns about the installer. Is it safe?</h3><p>The installer is not code-signed yet, so SmartScreen may stop it. Click More info, then Run anyway.</p></div>
+          <div class="faq__item"><h3>Can another apartment use the app?</h3><p>Not yet. The flat register is built for GEV GRAND’s 33 flats.</p></div>
+          <div class="faq__item"><h3>What else does the app keep?</h3><p>Repairs and complaints, AMCs, staff and salaries, visitors, notices, meetings, polls and facility bookings.</p></div>
+          <div class="faq__item"><h3>What if the committee’s PC breaks?</h3><p>Install the app on another PC and restore the latest backup from your pen drive or Google Drive. Nothing is lost up to that copy.</p></div>
+          <div class="faq__item"><h3>Does the app run on a Mac or a phone?</h3><p>No. It runs on Windows only; residents only need WhatsApp and a UPI app.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Download GEV GRAND Desk</h2><p class="t-lead">A 2.2 MB installer for Windows 10 and 11.</p></div>
+        <a class="btn btn--primary" href="downloads/GEV-GRAND-Desk-1.0.0-setup.exe" download>Download for Windows<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">GEV GRAND</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="assets/brand/emblem.webp" alt="" width="32" height="32" loading="lazy">GEV GRAND Desk</a>
+          <p class="footer__lede">The association’s books on one PC.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Building</h3><ul><li><a href="#building">33 flats</a></li><li><a href="#offline">Backups</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Dues</h3><ul><li><a href="#app">UPI requests</a></li><li><a href="#features">Receipts</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Features</h3><ul><li><a href="#features">Monthly bills</a></li><li><a href="#features">Cash book</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="#offline">Price</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Thrash-Shaik Hanif &nbsp; <a href="LICENSE.txt">MIT License</a></span>
+        <div class="socials"></div>
+        <span>Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--primary" href="downloads/GEV-GRAND-Desk-1.0.0-setup.exe" download>Download for Windows</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script type="module" src="assets/objects/product-render/auto.js"></script>
+</body>
+</html>
