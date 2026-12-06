@@ -55,12 +55,12 @@
 /* split hero (2026-12-06): one app window on the logo's lit gold ground, bleeding off the frame's right and
    bottom edges; the 33 flats by floor take their payment colour once on load */
 .hero__media--app { position: relative; overflow: hidden; border-radius: var(--r-lg);
-  background: radial-gradient(80% 70% at 15% 10%, rgb(217 183 122 / .42), transparent 70%),
-              radial-gradient(70% 60% at 100% 100%, rgb(217 183 122 / .2), transparent 70%), #2b2620; }
+  background: radial-gradient(80% 70% at 15% 10%, rgb(90 185 252 / .42), transparent 70%),
+              radial-gradient(70% 60% at 100% 100%, rgb(90 185 252 / .2), transparent 70%), #0f1b2e; }
 .hero-win { position: absolute; left: var(--s-7); top: 96px; right: calc(-1 * var(--s-7)); bottom: calc(-1 * var(--s-7)); border-radius: 12px; }
 .hero-win .d-win__body { height: calc(100% - 40px); min-height: 0; grid-template-columns: 150px 1fr; }
 .hero-win .d-main { gap: 16px; padding-right: calc(var(--s-7) + 18px); }
-.hero-win .d-btn { background: #d9b77a; color: #14110c; }
+.hero-win .d-btn { background: #5ab9fc; color: #0a0d14; }
 .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .hero-stats > div { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: rgb(255 255 255 / .04); border: 1px solid rgb(255 255 255 / .07); min-width: 0; }
 .hero-stats small { font-size: 12px; color: #9aa0a6; }
@@ -107,3 +107,7 @@
   .hero-stats > div { padding: 8px 10px; }
   .d-flat { font-size: 11.5px; }
 }
+
+/* a phone: the shop tiles are too small for the word; they keep their dashed outline only */
+@media (max-width: 639px) { .d-flat--shop { font-size: 0; } }
+@media (max-width: 639px) { .d-flat { font-size: 10.5px; letter-spacing: -0.02em; padding: 0; } .hero-flats { gap: 3px; } }
